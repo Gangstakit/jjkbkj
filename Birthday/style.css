@@ -1,0 +1,644 @@
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --background: #140d1c;
+    --panel: #21152e;
+    --purple: #c59ae5;
+    --light-purple: #f0d9ff;
+    --muted: #b9a6c9;
+    --border: #574067;
+}
+
+body {
+    background: var(--background);
+    color: #f0e5f8;
+    font-family: Georgia, 'Times New Roman', serif;
+    overflow-x: hidden;
+}
+
+
+/* HOMEPAGE */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 25px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 40%, #382449 0%, #21152e 45%, #140d1c 100%);
+}
+
+.hero-content {
+    max-width: 750px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: #c59ae5;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 10vw, 100px);
+    color: #f0d9ff;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    font-weight: normal;
+}
+
+.hero h1 span {
+    color: #c59ae5;
+}
+
+.hero-message {
+    max-width: 570px;
+    margin: 0 auto;
+    color: #d0bfdc;
+    font-size: 17px;
+    line-height: 2;
+}
+
+.enter-button {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 15px 30px;
+    border: 1px solid #a875cf;
+    color: #f0d9ff;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    transition: 0.3s;
+}
+
+.enter-button:hover {
+    background: #a875cf;
+    color: #140d1c;
+}
+
+.hero-decoration {
+    position: absolute;
+    color: #b58bd6;
+    opacity: 0.5;
+    font-size: 30px;
+}
+
+.decoration-one {
+    top: 20%;
+    left: 15%;
+}
+
+.decoration-two {
+    bottom: 20%;
+    right: 17%;
+    font-size: 45px;
+}
+
+.decoration-three {
+    top: 30%;
+    right: 20%;
+    font-size: 18px;
+}
+
+
+/* SECTION HEADINGS */
+
+.welcome-section,
+.conversation-section,
+.birthday-message-section {
+    padding: 100px 25px;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 65px;
+}
+
+.section-heading h2,
+.birthday-letter h2 {
+    color: #f0d9ff;
+    font-size: clamp(35px, 6vw, 55px);
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.section-intro {
+    color: #b9a6c9;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* CHARACTER GALLERY */
+
+.character-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 55px;
+    max-width: 900px;
+    margin: 70px auto;
+}
+
+.character-profile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    padding: 25px;
+    background: #21152e;
+    border: 1px solid #574067;
+    position: relative;
+    transition: 0.35s ease;
+}
+
+.character-profile:hover {
+    transform: translateY(-5px);
+    border-color: #c59ae5;
+}
+
+
+/* ALTERNATING LAYOUT */
+
+.levi-profile,
+.howl-profile,
+.maki-profile,
+.dekisugi-profile,
+.nobara-profile {
+    direction: rtl;
+}
+
+.levi-profile > *,
+.howl-profile > *,
+.maki-profile > *,
+.dekisugi-profile > *,
+.nobara-profile > * {
+    direction: ltr;
+}
+
+
+/* CHARACTER IMAGES */
+
+.profile-image {
+    position: relative;
+    height: 390px;
+    background: #382449;
+    overflow: hidden;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.character-profile:hover .profile-image img {
+    transform: scale(1.04);
+}
+
+.image-note {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: #170e20;
+    color: #e5caff;
+    padding: 8px 12px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* CHARACTER TEXT */
+
+.profile-details {
+    padding: 15px;
+    text-align: left;
+}
+
+.handwritten {
+    color: #c99ce8;
+    font-style: italic;
+    font-size: 15px;
+    transform: rotate(-3deg);
+    margin-bottom: 25px;
+}
+
+.profile-details h3 {
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1;
+    color: #f0d9ff;
+    margin: 10px 0 25px;
+    font-weight: normal;
+}
+
+.character-quote {
+    margin-top: 25px;
+    padding: 15px;
+    border-left: 2px solid #b58bd6;
+    color: #e2c9f5;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.translation {
+    display: block;
+    margin-top: 8px;
+    color: #b9a6c9;
+    font-size: 12px;
+}
+
+.profile-footer {
+    display: block;
+    margin-top: 30px;
+    color: #a58ab9;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* CHARACTER ACCENTS */
+
+.geto-profile {
+    border-top: 2px solid #a875cf;
+}
+
+.levi-profile {
+    border-top: 2px solid #8caec5;
+}
+
+.zenitsu-profile {
+    border-top: 2px solid #d5b85e;
+}
+
+.zoro-profile {
+    border-top: 2px solid #829c7a;
+}
+
+.howl-profile {
+    border-top: 2px solid #b9a6d6;
+}
+
+.jinshi-profile {
+    border-top: 2px solid #d4b7a0;
+}
+
+.maki-profile {
+    border-top: 2px solid #b58bd6;
+}
+
+.mikasa-profile {
+    border-top: 2px solid #a3aebe;
+}
+
+.dekisugi-profile {
+    border-top: 2px solid #8caec5;
+}
+
+.yor-profile {
+    border-top: 2px solid #c78caa;
+}
+
+.nobara-profile {
+    border-top: 2px solid #d5a0a8;
+}
+
+.inumaki-profile {
+    border-top: 2px solid #a5b8bd;
+}
+
+
+/* BEST FRIEND NOTE */
+
+.best-friend-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 90px auto 10px;
+    color: #e5caff;
+    font-size: clamp(19px, 4vw, 27px);
+    font-style: italic;
+    text-align: center;
+}
+
+.little-star {
+    color: #c59ae5;
+    font-size: 18px;
+}
+
+
+/* CONVERSATION SECTION */
+
+.conversation-section {
+    background: #1b1125;
+}
+
+.conversation-box {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #261a34;
+    border: 1px solid #574067;
+    transition: border-color 0.3s;
+}
+
+.conversation-box.geto {
+    border-color: #a875cf;
+}
+
+.conversation-box.levi {
+    border-color: #8caec5;
+}
+
+.conversation-box.zenitsu {
+    border-color: #d5b85e;
+}
+
+.conversation-box.zoro {
+    border-color: #829c7a;
+}
+
+.conversation-box.howl {
+    border-color: #b9a6d6;
+}
+
+.conversation-box.jinshi {
+    border-color: #d4b7a0;
+}
+
+.conversation-box.maki {
+    border-color: #b58bd6;
+}
+
+.conversation-box.mikasa {
+    border-color: #a3aebe;
+}
+
+.conversation-box.dekisugi {
+    border-color: #8caec5;
+}
+
+.conversation-box.yor {
+    border-color: #c78caa;
+}
+
+.conversation-box.nobara {
+    border-color: #d5a0a8;
+}
+
+.conversation-box.inumaki {
+    border-color: #a5b8bd;
+}
+
+
+/* SPEAKER INFORMATION */
+
+.conversation-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #493657;
+}
+
+.speaker-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.speaker-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #382449;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.speaker-label {
+    color: #a58ab9;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.speaker-info h3 {
+    color: #f0d9ff;
+    font-size: 21px;
+    font-weight: normal;
+}
+
+.mood {
+    color: #c59ae5;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* DIALOGUE */
+
+.dialogue-area {
+    min-height: 190px;
+    padding: 35px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.dialogue {
+    color: #f0d9ff;
+    font-size: clamp(19px, 3vw, 25px);
+    line-height: 1.7;
+}
+
+.reaction {
+    color: #a58ab9;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+
+/* CONVERSATION BUTTON */
+
+.conversation-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid #493657;
+}
+
+.conversation-counter {
+    color: #a58ab9;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.next-button {
+    background: transparent;
+    border: 1px solid #a875cf;
+    color: #f0d9ff;
+    padding: 12px 20px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.next-button:hover {
+    background: #a875cf;
+    color: #140d1c;
+}
+
+
+/* BIRTHDAY LETTER */
+
+.birthday-message-section {
+    display: flex;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at center, #382449 0%, #140d1c 75%);
+}
+
+.birthday-letter {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    padding: 60px 45px;
+    background: #21152e;
+    border: 1px solid #574067;
+    text-align: center;
+}
+
+.birthday-letter h2 {
+    margin-bottom: 30px;
+}
+
+.letter-text {
+    color: #d0bfdc;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.letter-signature {
+    color: #c59ae5;
+    font-style: italic;
+    line-height: 1.8;
+    margin-top: 35px;
+}
+
+.letter-decoration {
+    position: absolute;
+    right: 25px;
+    bottom: 15px;
+    color: #a875cf;
+    font-size: 30px;
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 30px 20px;
+    background: #100a16;
+    text-align: center;
+    color: #8e789f;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+footer span {
+    display: block;
+    margin-top: 12px;
+    color: #c59ae5;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+    .hero {
+        min-height: 90vh;
+    }
+
+    .hero-message {
+        font-size: 15px;
+    }
+
+    .welcome-section,
+    .conversation-section,
+    .birthday-message-section {
+        padding: 75px 18px;
+    }
+
+    .character-profile {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 15px;
+        direction: ltr;
+    }
+
+    .profile-image {
+        height: 330px;
+    }
+
+    .profile-details {
+        padding: 15px 8px;
+    }
+
+    .best-friend-note {
+        margin-top: 65px;
+        gap: 12px;
+    }
+
+    .conversation-box {
+        padding: 20px;
+    }
+
+    .dialogue-area {
+        min-height: 210px;
+    }
+
+    .birthday-letter {
+        padding: 45px 25px;
+    }
+
+    .conversation-top {
+        align-items: flex-start;
+    }
+
+    .mood {
+        margin-top: 8px;
+    }
+}
